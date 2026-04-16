@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHub - Ebook Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">📚 BookHub</div>
+            <nav class="nav-buttons">
+                <button class="btn-nav active" data-panel="browse">Browse Books</button>
+                <button class="btn-nav" data-panel="admin">Admin Panel</button>
+            </nav>
+        </header>
+
+        <!-- Browse Panel -->
+        <div id="browse-panel" class="panel active">
+            <div class="browse-header">
+                <h2>My Ebook Library</h2>
+                <div class="search-filter">
+                    <input type="text" id="search-input" placeholder="Search by title or author...">
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="History">History</option>
+                        <option value="Self-Help">Self-Help</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="view-options">
+                    <label>
+                        <input type="checkbox" id="favorites-only"> Show Favorites Only
+                    </label>
+                </div>
+            </div>
+
+            <div id="books-container" class="books-grid">
+                <!-- Books will be dynamically added here -->
+            </div>
+
+            <div id="empty-state" class="empty-state">
+                <p>📖 No books found. Add some books from the Admin Panel!</p>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin-panel" class="panel">
+            <div class="admin-header">
+                <h2>Admin Panel</h2>
+                <p>Add, edit, or remove ebooks from your library</p>
+            </div>
+
+            <!-- Add Book Form -->
+            <div class="form-section">
+                <h3>Add New Book</h3>
+                <form id="add-book-form" class="book-form">
+                    <div class="form-group">
+                        <label for="book-title">Book Title *</label>
+                        <input type="text" id="book-title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-author">Author *</label>
+                        <input type="text" id="book-author" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-description">Description</label>
+                        <textarea id="book-description" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-cover">Book Cover Image URL</label>
+                        <input type="url" id="book-cover" placeholder="https://example.com/cover.jpg">
+                        <div id="cover-preview" class="cover-preview">
+                            <img id="cover-image" alt="Book Cover Preview">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-category">Category *</label>
+                            <select id="book-category" required>
+                                <option value="">Select Category</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science">Science</option>
+                                <option value="Technology">Technology</option>
+                                <option value="History">History</option>
+                                <option value="Self-Help">Self-Help</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-year">Year Published</label>
+                            <input type="number" id="book-year" min="1000" max="2099">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-drive-link">Drive/Download Link *</label>
+                        <input type="url" id="book-drive-link" placeholder="https://..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price Type *</label>
+                        <div class="price-type-group">
+                            <label class="radio-label">
+                                <input type="radio" name="price-type" value="free" checked>
+                                <span>Free</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="price-type" value="paid">
+                                <span>Paid</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="price-group" style="display: none;">
+                        <label for="book-price">Price (₹)</label>
+                        <input type="number" id="book-price" min="0" step="0.01" placeholder="0.00">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Add Book</button>
+                </form>
+            </div>
+
+            <!-- Books Management Table -->
+            <div class="table-section">
+                <h3>Manage Books</h3>
+                <div class="table-wrapper">
+                    <table id="admin-books-table" class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Year</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body">
+                            <!-- Books will be listed here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="admin-empty-state" class="empty-state">
+                    <p>No books yet. Add your first book using the form above!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Detail Modal -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div id="modal-cover-container" class="modal-cover-container">
+                    <img id="modal-cover-image" class="modal-cover-image" alt="Book Cover">
+                </div>
+                <h2 id="modal-title"></h2>
+                <p class="modal-meta"><strong>Author:</strong> <span id="modal-author"></span></p>
+                <p class="modal-meta"><strong>Category:</strong> <span id="modal-category"></span></p>
+                <p class="modal-meta"><strong>Year:</strong> <span id="modal-year"></span></p>
+                <p class="modal-meta"><strong>Price:</strong> <span id="modal-price" style="color: var(--success-color); font-weight: 600;"></span></p>
+                <p class="modal-description" id="modal-description"></p>
+
+                <div class="rating-section">
+                    <strong>Rating:</strong>
+                    <div class="star-rating" id="modal-stars">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <p id="rating-text"></p>
+                </div>
+
+                <div class="reviews-section">
+                    <h4>Reviews</h4>
+                    <textarea id="review-input" placeholder="Add your review..." rows="3"></textarea>
+                    <button id="add-review-btn" class="btn-secondary">Add Review</button>
+                    <div id="reviews-list" class="reviews-list"></div>
+                </div>
+
+                <button id="download-book-btn" class="btn-primary" style="width: 100%; margin-top: 20px;">Download Book</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content login-modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>Admin Login</h2>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="admin-id">Admin ID</label>
+                        <input type="text" id="admin-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-password">Password</label>
+                        <input type="password" id="admin-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p class="login-message" id="login-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Modal for Download -->
+    <div id="email-modal" class="modal">
+        <div class="modal-content login-modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>Download Book</h2>
+                <p>Please enter your email to download this book</p>
+                <form id="email-form" class="login-form">
+                    <div class="form-group">
+                        <label for="download-email">Email Address</label>
+                        <input type="email" id="download-email" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Download</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
